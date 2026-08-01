@@ -2,6 +2,7 @@
   import { ref } from 'vue'
   import { useAuth } from '~/composables/useAuth'
   import { definePageMeta, navigateTo } from '#imports'
+  import { toast } from 'vue3-toastify'
 
   definePageMeta({
     layout: false,
@@ -26,11 +27,13 @@
 
     if (!email.value || !password.value || !repeatPassword.value) {
       errorMsg.value = 'All fields are required'
+      toast.error('All fields are required')
       return
     }
 
     if (password.value !== repeatPassword.value) {
       errorMsg.value = 'Passwords do not match'
+      toast.error('Passwords do not match')
       return
     }
 
@@ -39,9 +42,13 @@
     formLoading.value = false
 
     if (res.success) {
-      navigateTo('/')
+      toast.success('Successfully registered account! Redirecting...')
+      setTimeout(() => {
+        navigateTo('/')
+      }, 1000)
     } else {
       errorMsg.value = res.error || 'Failed to register account'
+      toast.error(errorMsg.value)
     }
   }
 </script>
@@ -131,6 +138,16 @@
         Already have an account?
         <NuxtLink to="/login" class="text-red pl-2 hover:underline"> Login </NuxtLink>
       </p>
+
+      <!-- Return as Guest option -->
+      <div class="border-t border-greyishBlue/10 pt-4 mt-2 text-center">
+        <NuxtLink
+          to="/"
+          class="text-greyishBlue hover:text-pureWhite font-light text-sm tracking-wide transition-colors duration-200"
+        >
+          ← Continue as Guest
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>

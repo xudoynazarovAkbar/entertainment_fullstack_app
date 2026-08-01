@@ -80,5 +80,8 @@
     <main class="flex-1 flex flex-col min-w-0 p-4 md:p-0 md:mt-2 lg:mt-0">
       <slot />
     </main>
+
+    <!-- Global Auth warning modal for guest users -->
+    <AuthModal />
   </div>
 </template>

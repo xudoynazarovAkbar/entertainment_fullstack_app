@@ -1,8 +1,9 @@
 import { useAuth } from './useAuth'
-import { navigateTo } from '#imports'
+import { useAuthModal } from './useAuthModal'
 
 export const useBookmarks = () => {
   const { user } = useAuth()
+  const { openAuthModal } = useAuthModal()
 
   const toggleBookmark = async (
     mediaId: number,
@@ -11,7 +12,7 @@ export const useBookmarks = () => {
     },
   ) => {
     if (!user.value) {
-      navigateTo('/login')
+      openAuthModal()
       return
     }
 

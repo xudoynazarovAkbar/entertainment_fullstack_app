@@ -1,14 +1,16 @@
 <script setup lang="ts">
   import { ref, computed, onMounted } from 'vue'
-  import { useFetch, useBookmarks, useAuth, navigateTo } from '#imports'
+  import { useFetch, useBookmarks, useAuth, useAuthModal, navigateTo } from '#imports'
 
   const { user, fetchUser } = useAuth()
+  const { openAuthModal } = useAuthModal()
 
   // Fetch user profile on mount to ensure access
   onMounted(async () => {
     await fetchUser()
     if (!user.value) {
-      navigateTo('/login')
+      navigateTo('/')
+      openAuthModal()
     }
   })
 
