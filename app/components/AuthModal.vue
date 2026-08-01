@@ -40,7 +40,9 @@
 
         <!-- Icon warning -->
         <div class="flex flex-col items-center text-center gap-4">
-          <div class="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center text-brand">
+          <div
+            class="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center text-brand"
+          >
             <svg
               class="w-8 h-8"
               fill="none"
@@ -61,7 +63,8 @@
           </h3>
 
           <p class="text-textSecondary text-sm md:text-base font-light leading-relaxed">
-            You need to be logged in to bookmark movies or TV series. Sign in to your account or create a new one to save your favorites.
+            You need to be logged in to bookmark movies or TV series. Sign in to your account or
+            create a new one to save your favorites.
           </p>
         </div>
 
