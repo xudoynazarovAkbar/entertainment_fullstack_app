@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #fc4747;
+  --dark-blue: #10141e;
+  --semi-dark-blue: #161d2f;
+  --greyish-blue: #5a698f;
+  --pure-white: #ffffff;
+
+  /* Semantic Mapping for standard conventions */
+  --app-bg: var(--dark-blue);
+  --card-bg: var(--semi-dark-blue);
+  --text-primary: var(--pure-white);
+  --text-secondary: var(--greyish-blue);
+  --text-muted: var(--greyish-blue);
+  --brand: var(--red);
+  --brand-hover: #ff6e6e;
+  --app-border: #232e43;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-family:
+    'Outfit',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for smooth visual aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-blue);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--semi-dark-blue);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--greyish-blue);
+}
