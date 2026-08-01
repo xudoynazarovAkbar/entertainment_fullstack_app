@@ -86,14 +86,17 @@ Copy the provided `.env.example` file to create your local `.env` configuration:
 cp .env.example .env
 ```
 
-Ensure the `DATABASE_URL` in your new `.env` file is configured correctly for your local PostgreSQL instance:
+### 4. Spin up the Database (Docker)
 
-```env
-DATABASE_URL="postgresql://username:password@localhost:5432/entertainment_app?schema=public"
-JWT_SECRET="your-super-secret-development-key"
+Start the local PostgreSQL database container using Docker Compose:
+
+```bash
+docker compose up -d
 ```
 
-### 4. Initialize the Database
+This starts a pre-configured PostgreSQL 15 database instance on port `54320` with the correct credentials out-of-the-box (`username`/`password`).
+
+### 5. Initialize the Database Schema
 
 Run the Prisma migrations to create the tables in your PostgreSQL database:
 
@@ -101,7 +104,7 @@ Run the Prisma migrations to create the tables in your PostgreSQL database:
 npx prisma migrate dev
 ```
 
-### 5. Seed the Database
+### 6. Seed the Database
 
 Populate the database with the initial catalog of movies and TV series:
 
@@ -109,7 +112,7 @@ Populate the database with the initial catalog of movies and TV series:
 npm run prisma:seed
 ```
 
-### 6. Run the Development Server
+### 7. Run the Development Server
 
 Launch the Nuxt 4 development environment:
 
