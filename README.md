@@ -66,40 +66,53 @@ entertainment_fullstack_app/
 To run this project locally, ensure you have **Node.js (v20+)** and **npm** installed, alongside a running instance of **PostgreSQL**.
 
 ### 1. Clone the Repository
+
 ```bash
 git clone <repository-url>
 cd entertainment_fullstack_app
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Setup Environment Variables
-Create a `.env` file in the root of the project with your local PostgreSQL connection string and a secret key for JWT signing:
+Copy the provided `.env.example` file to create your local `.env` configuration:
+```bash
+cp .env.example .env
+```
+Ensure the `DATABASE_URL` in your new `.env` file is configured correctly for your local PostgreSQL instance:
 ```env
 DATABASE_URL="postgresql://username:password@localhost:5432/entertainment_app?schema=public"
 JWT_SECRET="your-super-secret-development-key"
 ```
 
 ### 4. Initialize the Database
+
 Run the Prisma migrations to create the tables in your PostgreSQL database:
+
 ```bash
 npx prisma migrate dev
 ```
 
 ### 5. Seed the Database
+
 Populate the database with the initial catalog of movies and TV series:
+
 ```bash
 npm run prisma:seed
 ```
 
 ### 6. Run the Development Server
+
 Launch the Nuxt 4 development environment:
+
 ```bash
 npm run dev
 ```
+
 Open [http://localhost:3000](http://localhost:3000) in your browser to experience the application.
 
 ---
@@ -109,8 +122,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to experienc
 This project strictly enforces code styling using ESLint and Prettier.
 
 To manually format and lint the codebase:
+
 ```bash
 npm run format
 npm run lint
 ```
-*Note: A Husky pre-commit hook automatically runs these commands before any commit is processed to ensure repository health.*
+
+_Note: A Husky pre-commit hook automatically runs these commands before any commit is processed to ensure repository health._
