@@ -23,7 +23,7 @@ A complete, production-ready full-stack application built for discovering and bo
   - State management handled globally via the `useAuth` client composable.
   - Stateless server sessions powered by JWTs stored in HttpOnly cookies.
 - **Dynamic Homepage:**
-  - Auto-playing, infinitely scrolling Trending carousel using Swiper Element Web Components.
+  - Infinitely scrolling Trending carousel using Swiper Element Web Components.
   - Highly responsive "Recommended for you" grid layouts.
 - **Media Browsing & Search:**
   - Dedicated pages for filtering exclusively by **Movies** or **TV Series**.
@@ -79,11 +79,15 @@ npm install
 ```
 
 ### 3. Setup Environment Variables
+
 Copy the provided `.env.example` file to create your local `.env` configuration:
+
 ```bash
 cp .env.example .env
 ```
+
 Ensure the `DATABASE_URL` in your new `.env` file is configured correctly for your local PostgreSQL instance:
+
 ```env
 DATABASE_URL="postgresql://username:password@localhost:5432/entertainment_app?schema=public"
 JWT_SECRET="your-super-secret-development-key"

@@ -37,10 +37,6 @@
       space-between="40"
       loop="true"
       loop-additional-slides="3"
-      autoplay="true"
-      autoplay-delay="4000"
-      autoplay-disable-on-interaction="false"
-      autoplay-pause-on-mouse-enter="true"
       class="swiper-wrapper-container"
     >
       <swiper-slide
