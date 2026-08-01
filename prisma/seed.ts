@@ -246,8 +246,15 @@ async function main() {
 
   console.log('Seeding media data...')
   for (const media of mediaData) {
+    const posterUrl = media.poster.replace(
+      '/assets/',
+      'https://raw.githubusercontent.com/xudoynazarovAkbar/assets/main/entertainment_fullstack_app/'
+    )
     await prisma.media.create({
-      data: media,
+      data: {
+        ...media,
+        poster: posterUrl,
+      },
     })
   }
   console.log('Seeding complete!')
