@@ -15,13 +15,14 @@
   const search = ref('')
 
   // Fetch bookmarked items reactively
-  const { data: bookmarks } = await useFetch<
+  const { data: bookmarks, status } = useFetch<
     Array<{ id: number; category: string; isBookmarked: boolean; [key: string]: unknown }>
   >('/api/bookmarks', {
     query: computed(() => ({
       search: search.value,
     })),
     watch: [search],
+    lazy: true,
   })
 
   // Unified list filtered for active bookmarks (hides unbookmarked items immediately)
@@ -51,8 +52,41 @@
     <!-- Search Bar -->
     <SearchBar v-model="search" placeholder="Search for bookmarked shows" />
 
+    <!-- Loading Skeletons -->
+    <div v-if="status === 'pending'" class="flex flex-col gap-6 md:gap-10">
+      <!-- Loading Active Search -->
+      <div v-if="search" class="flex flex-col gap-6 md:gap-8">
+        <h2 class="text-pureWhite font-light text-xl md:text-3xl tracking-wide select-none">
+          Searching for '{{ search }}'...
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10">
+          <MediaSkeleton v-for="n in 8" :key="n" />
+        </div>
+      </div>
+
+      <!-- Loading Default Grouped View -->
+      <div v-else class="flex flex-col gap-8 md:gap-12">
+        <section class="flex flex-col gap-4 md:gap-6">
+          <h2 class="text-pureWhite font-light text-xl md:text-3xl tracking-wide select-none">
+            Bookmarked Movies
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10">
+            <MediaSkeleton v-for="n in 4" :key="n" />
+          </div>
+        </section>
+        <section class="flex flex-col gap-4 md:gap-6">
+          <h2 class="text-pureWhite font-light text-xl md:text-3xl tracking-wide select-none">
+            Bookmarked TV Series
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10">
+            <MediaSkeleton v-for="n in 4" :key="n" />
+          </div>
+        </section>
+      </div>
+    </div>
+
     <!-- Active Search View -->
-    <div v-if="search" class="flex flex-col gap-6 md:gap-8">
+    <div v-else-if="search" class="flex flex-col gap-6 md:gap-8">
       <h2 class="text-pureWhite font-light text-xl md:text-3xl tracking-wide select-none">
         Found {{ activeBookmarks.length }} results for '{{ search }}'
       </h2>

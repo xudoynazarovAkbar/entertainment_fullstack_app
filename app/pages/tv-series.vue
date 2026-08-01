@@ -5,7 +5,7 @@
   const search = ref('')
 
   // Fetch TV series reactively
-  const { data: tvSeries } = await useFetch<
+  const { data: tvSeries, status } = useFetch<
     Array<{ id: number; isBookmarked: boolean; [key: string]: unknown }>
   >('/api/media', {
     query: computed(() => ({
@@ -13,6 +13,7 @@
       search: search.value,
     })),
     watch: [search],
+    lazy: true,
   })
 
   // Toggle bookmarks
@@ -31,14 +32,23 @@
     <div class="flex flex-col gap-6 md:gap-8">
       <h2 class="text-pureWhite font-light text-xl md:text-3xl tracking-wide select-none">
         <template v-if="search">
-          Found {{ tvSeries?.length || 0 }} results for '{{ search }}'
+          <span v-if="status === 'pending'">Searching for '{{ search }}'...</span>
+          <span v-else>Found {{ tvSeries?.length || 0 }} results for '{{ search }}'</span>
         </template>
         <template v-else> TV Series </template>
       </h2>
 
+      <!-- Loading Skeletons -->
+      <div
+        v-if="status === 'pending'"
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10"
+      >
+        <MediaSkeleton v-for="n in 8" :key="n" />
+      </div>
+
       <!-- TV Series Grid -->
       <div
-        v-if="tvSeries?.length"
+        v-else-if="tvSeries?.length"
         class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-10"
       >
         <MediaCard

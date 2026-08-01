@@ -48,3 +48,24 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--greyish-blue);
 }
+
+/* Shimmer loading skeleton effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--semi-dark-blue) 25%,
+    var(--app-border) 37%,
+    var(--semi-dark-blue) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite ease-in-out;
+}

@@ -24,3 +24,5 @@ logs
 !.env.example
 
 designs/
+.vercel
+.env*
